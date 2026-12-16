@@ -1,0 +1,10 @@
+# yerel araçlar, siteye ait değil
+graphify-out/
+.claude/
+CLAUDE.md
+.vercel
+.DS_Store
+node_modules/
+.next/
+next-env.d.ts
+.env*

@@ -1,0 +1,26 @@
+.slides{position:relative}
+#strip{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:4px;background:#e9e4e2}
+#strip::-webkit-scrollbar{display:none}
+#strip li{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+#strip button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+#strip button:focus-visible{outline-offset:-5px}
+#strip img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.slides>.ghost,#zoom .ghost{background:#fff;color:var(--ink);border-color:#fff}
+.slides>.ghost{position:absolute;bottom:14px;right:14px}
+.slides>.ghost+.ghost{right:108px}
+.slides>.ghost:disabled,#zoom .ghost:disabled{opacity:1;background:#d8d1cf;color:#6b6261;border-color:#d8d1cf}
+.slides>span{position:absolute;left:14px;bottom:14px;padding:6px 12px;background:#0c0a0ad9;color:#fff;border-radius:4px;font-size:15px}
+#thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+#thumbs button{padding:0;border:0;background:none;cursor:pointer;border-radius:4px;overflow:hidden;font:500 15px var(--barlow),sans-serif;color:var(--soft);text-align:left}
+#thumbs img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;border:3px solid transparent;margin-bottom:4px}
+#thumbs [aria-current=true]{color:var(--ink)}
+#thumbs [aria-current=true] img{border-color:var(--red)}
+#zoom{overflow:hidden}
+#stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+#stage.in{cursor:grab}
+#stage img{max-width:100vw;max-height:100vh;max-height:100dvh;-webkit-user-drag:none;pointer-events:none}
+#stage.glide img{transition:transform .25s var(--out)}
+#zoom .ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:14px;pointer-events:none}
+#zoom .ctl *{pointer-events:auto}
+#zoom .ctl span{padding:8px 12px;background:#0c0a0ad9;border-radius:4px;font-size:15px}
+#zoom>.btn{position:absolute;z-index:2;top:18px;right:20px}
